@@ -82,8 +82,8 @@ Serialize an array of strings or numbers (`Array<string|number>`) to
 comma-separated tokens (`string`).
 Handles empty items at start or end correctly.
 
-> 👉 **Note**: it’s not possible to specify initial or final whitespace per
-> value.
+> 👉 **Note**: it’s not possible to specify initial or final
+> [ASCII whitespace][whitespace] per value.
 
 ##### `options`
 
@@ -163,5 +163,7 @@ This package is safe.
 [author]: https://wooorm.com
 
 [spec]: https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#comma-separated-tokens
+
+[whitespace]: https://infra.spec.whatwg.org/#ascii-whitespace
 
 [hast]: https://github.com/syntax-tree/hast
