@@ -35,7 +35,7 @@ export function parse(value) {
       end = true
     }
 
-    const token = input.slice(start, index).trim()
+    const token = trim(input.slice(start, index))
 
     if (token || !end) {
       tokens.push(token)
@@ -64,11 +64,24 @@ export function stringify(values, options) {
   // Ensure the last empty entry is seen.
   const input = values[values.length - 1] === '' ? [...values, ''] : values
 
-  return input
-    .join(
+  return trim(
+    input.join(
       (settings.padRight ? ' ' : '') +
         ',' +
         (settings.padLeft === false ? '' : ' ')
     )
-    .trim()
+  )
+}
+
+/**
+ * Remove initial and final HTML whitespace.
+ *
+ * @param {string} value
+ *   Value to trim.
+ * @returns {string}
+ *   Trimmed value.
+ */
+function trim(value) {
+  const match = /[^ \t\n\r\f](?:.*[^ \t\n\r\f])?/s.exec(value)
+  return match ? match[0] : ''
 }
